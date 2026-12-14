@@ -1,0 +1,312 @@
+{
+ "fecha": "2026-12-14T01:38:44.547Z",
+ "total": 61,
+ "fallos": 0,
+ "pruebas": [
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "estructura del temario › 16 semanas — una unidad por semana 1–16, en orden [ref: Temario_OSC.md § 3] (la ruta del curso se arma por semanas)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "estructura del temario › pasos de explicación — cada unidad tiene 5–9 pasos con título y texto bilingüe [ref: molde PPM] (la explicación animada es el eje de cada semana)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "estructura del temario › ejercicios por unidad — 6–7 ejercicios por unidad con id único «uNN-eK» [ref: molde PPM] (la nota de la semana se calcula sobre ellos)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "estructura del temario › práctica, producto y plataformas — cada unidad tiene práctica con software externo, producto con criterios y plataformas existentes [ref: Temario § 3 y § 5] (sin plataforma real la práctica no se puede hacer)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "estructura del temario › conocimientos previos — cada unidad declara sus previos con cursos existentes [ref: previos.ts] (orienta a quien llega de otro curso TSPM)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "coherencia de los ejercicios › criterios compatibles con el laboratorio — cada criterio interactivo se corrige en el laboratorio que lo produce [ref: verificacion/criterios.ts] (un criterio en el laboratorio equivocado nunca se podría cumplir)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "coherencia de los ejercicios › opciones en rango — índices de opción, múltiples y orden dentro de la lista de opciones; orden es permutación [ref: tipos.ts] (un índice fuera de rango haría el ejercicio imposible)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "coherencia de los ejercicios › cada ejercicio tiene solución — un estado construido a partir de los criterios cumple todos los criterios del ejercicio [ref: solucionador.ts + verificadores] (ningún estudiante debe quedar con un ejercicio imposible)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "coherencia de los ejercicios › cada producto tiene solución — el producto de cada semana se puede cumplir en su laboratorio [ref: solucionador.ts] (el producto es la entrega evaluada de la semana)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "coherencia de los ejercicios › el estado inicial no regala el ejercicio — con el estado inicial (o vacío) y sin respuesta, ningún ejercicio se da por cumplido [ref: verificadores] (aprobar sin hacer nada invalidaría la evaluación)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "datos de demostración › conjuntos suficientes — cada conjunto sintético tiene ≥ 150 filas y ≥ 3 columnas numéricas [ref: motor/osc/datos.ts] (los ejercicios de datos piden 100–150 filas)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/contenido.test.ts",
+   "titulo": "datos de demostración › cada estado EEG simulado se clasifica como él mismo — relajado, concentrado, somnoliento y neutro, con varias semillas [ref: motor/osc/eeg.ts] (el ejercicio bci_estado depende de esta clasificación)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "codec OSC 1.0/1.1 › ejemplo 1 de la especificación — /oscillator/4/frequency ,f 440.0 se codifica byte a byte como en la especificación [ref: OSC 1.0 spec, «Examples»] (si el codificador no es idéntico al de la especificación, Pd, SC o JUCE no entienden los mensajes)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "codec OSC 1.0/1.1 › ejemplo 2 de la especificación — /foo ,iisff 1000 -1 \"hello\" 1.234 5.678 [ref: OSC 1.0 spec, «Examples»] (cubre int32 negativo en complemento a dos, cadena con relleno y float32 big-endian)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "codec OSC 1.0/1.1 › relleno a 4 bytes — toda cadena termina en 0 y se rellena: «/a» ocupa 4 bytes, «/abc» ocupa 8 [ref: OSC-string: «followed by a null, followed by 0-3 additional null characters»] (es el error más común al escribir OSC a mano)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "codec OSC 1.0/1.1 › ida y vuelta de todos los tipos — i f s S b h d t c r m T F N I y arreglos se codifican y decodifican igual [ref: OSC 1.0 tipos obligatorios y opcionales; OSC 1.1 T F N I] (el laboratorio y el puente deben mostrar exactamente lo que llegó)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "codec OSC 1.0/1.1 › bundles anidados — #bundle con timetag, dos mensajes y un bundle dentro; cada elemento con su tamaño int32 [ref: OSC 1.0 «OSC Bundles»] (los bundles agrupan mensajes que deben ocurrir a la vez)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "codec OSC 1.0/1.1 › timetag NTP — ms Unix ↔ segundos desde 1900 y fracción 2^-32 [ref: RFC 5905 (NTP); 2 208 988 800 s entre 1900 y 1970] (un timetag mal calculado hace sonar los bundles a destiempo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "codec OSC 1.0/1.1 › errores detectados — paquetes mal formados se rechazan con un motivo [ref: OSC 1.0: tamaño múltiplo de 4, cadenas terminadas en 0, «,» al inicio de los tipos] (el laboratorio debe decir por qué un paquete escrito a mano está mal)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "codec OSC 1.0/1.1 › argumentos escritos a mano — «440» es int, «440.0» es float, comillas son cadena, true/false/nil [ref: convención del laboratorio «mensaje»] (el estudiante debe distinguir int de float como en Pd y SC)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "codec OSC 1.0/1.1 › SLIP y prefijo de tamaño — SLIP con doble END escapa 0xC0 y 0xDB; TCP 1.0 antepone int32 [ref: RFC 1055; OSC 1.1 (Freed y Schmeder 2009)] (OSC sobre TCP o serie (Arduino) necesita enmarcar los paquetes)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "paridad con el núcleo C++ (vectores_osc.json) › mensajes — cada mensaje se codifica con los mismos bytes y se decodifica de vuelta [ref: 08_Ejemplos_OSC/05_CPP_y_JUCE/nucleo_osc/pruebas/vectores_osc.json] (la web, los ejemplos y JUCE deben hablar exactamente el mismo OSC y sonar igual)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "paridad con el núcleo C++ (vectores_osc.json) › bundles — bundles inmediatos, futuros y anidados con los mismos bytes [ref: 08_Ejemplos_OSC/05_CPP_y_JUCE/nucleo_osc/pruebas/vectores_osc.json] (la web, los ejemplos y JUCE deben hablar exactamente el mismo OSC y sonar igual)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "paridad con el núcleo C++ (vectores_osc.json) › patrones — las mismas coincidencias de patrón (incluido «//») [ref: 08_Ejemplos_OSC/05_CPP_y_JUCE/nucleo_osc/pruebas/vectores_osc.json] (la web, los ejemplos y JUCE deben hablar exactamente el mismo OSC y sonar igual)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_codec.test.ts",
+   "titulo": "paridad con el núcleo C++ (vectores_osc.json) › mapeos y suavizado — lineal, exp, escala, invertido y granular dan los mismos valores; mismo coeficiente k [ref: 08_Ejemplos_OSC/05_CPP_y_JUCE/nucleo_osc/pruebas/vectores_osc.json] (la web, los ejemplos y JUCE deben hablar exactamente el mismo OSC y sonar igual)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_patron_mapeo.test.ts",
+   "titulo": "patrones de dirección › comodines de OSC 1.0 — ? * [a-z] [!…] {a,b} coinciden dentro de una parte [ref: OSC 1.0 «Pattern Matching»] (un patrón puede controlar muchas voces a la vez)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_patron_mapeo.test.ts",
+   "titulo": "patrones de dirección › «//» de OSC 1.1 — «//freq» llega a freq en cualquier profundidad [ref: OSC 1.1 (Freed y Schmeder, NIME 2009), operador de descendencia tipo XPath] (simplifica controlar un árbol de direcciones profundo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_patron_mapeo.test.ts",
+   "titulo": "mapeos de sonificación (Temario § 4.3) › curvas — lineal, exp, invertido y escala dan los valores de la convención [ref: Temario_OSC.md § 4.3; Hermann, Hunt y Neuhoff (2011), cap. 15 (parameter mapping)] (Pd, SC, JUCE y la web deben sonar igual con el mismo dato)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_patron_mapeo.test.ts",
+   "titulo": "mapeos de sonificación (Temario § 4.3) › suavizado de un polo — k = 1 − e^(−2π·fc/tasa); converge al valor [ref: filtro de un polo (Smith, «Introduction to Digital Filters»)] (los sensores y el EEG tiemblan: sin suavizado el sonido chisporrotea)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_patron_mapeo.test.ts",
+   "titulo": "EEG simulado, datos y red › EEG por estado — cada estado simulado se clasifica como él mismo y los índices se ordenan como se espera [ref: perfiles de eeg.ts (relajado: α alto; concentrado: β alto; somnoliento: δ/θ altos)] (el laboratorio de BCI corrige por clasificación)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_patron_mapeo.test.ts",
+   "titulo": "EEG simulado, datos y red › CSV y normalización — detecta «;» y decimales con coma, descarta columnas de texto y normaliza 0–1 [ref: RFC 4180 (CSV); normalización mín–máx] (los datos reales llegan en formatos distintos)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_patron_mapeo.test.ts",
+   "titulo": "EEG simulado, datos y red › PCG32 reproducible — la misma semilla da la misma serie [ref: O'Neill (2014), PCG] (todos los estudiantes oyen y ven lo mismo y las pruebas son estables)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/osc_patron_mapeo.test.ts",
+   "titulo": "EEG simulado, datos y red › timetag contra jitter — con bundles y adelanto > retardo + jitter, el error de tiempo es 0; sin bundles, el jitter aparece [ref: OSC 1.0 «Temporal Semantics»; Schmeder, Freed y Wessel (2010) «Best practices for OSC»] (es la razón de ser de los timetags)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › el catálogo está cubierto — hay casos para todos los criterios del catálogo [ref: CRITERIOS en tipos.ts] (un verificador sin prueba puede aprobar cualquier cosa)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio opcion — aprueba el caso correcto y rechaza el incorrecto [ref: índice elegido] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio opciones_multiples — aprueba el caso correcto y rechaza el incorrecto [ref: conjunto exacto] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio orden — aprueba el caso correcto y rechaza el incorrecto [ref: permutación] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio respuesta_numerica — aprueba el caso correcto y rechaza el incorrecto [ref: coma decimal aceptada] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio lista_completa — aprueba el caso correcto y rechaza el incorrecto [ref: ≥ 3 caracteres] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio osc_mensaje — aprueba el caso correcto y rechaza el incorrecto [ref: 60 es int: ,if] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio osc_bytes_correctos — aprueba el caso correcto y rechaza el incorrecto [ref: OSC 1.0, relleno a 4] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio osc_bundle — aprueba el caso correcto y rechaza el incorrecto [ref: timetag futuro] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio patron_coincide — aprueba el caso correcto y rechaza el incorrecto [ref: OSC 1.0 pattern matching] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio namespace_minimo — aprueba el caso correcto y rechaza el incorrecto [ref: únicas, válidas, con prefijo] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio red_error_max — aprueba el caso correcto y rechaza el incorrecto [ref: simulación de red] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio bundle_a_tiempo — aprueba el caso correcto y rechaza el incorrecto [ref: timetag > retardo + jitter] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio red_transporte — aprueba el caso correcto y rechaza el incorrecto [ref: transporte elegido] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio red_perdidos_max — aprueba el caso correcto y rechaza el incorrecto [ref: TCP no pierde] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio mapeo_configurado — aprueba el caso correcto y rechaza el incorrecto [ref: configuraciones distintas] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio mapeo_tipos — aprueba el caso correcto y rechaza el incorrecto [ref: curvas usadas] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio datos_cargados — aprueba el caso correcto y rechaza el incorrecto [ref: filas × columnas numéricas] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio datos_tasa — aprueba el caso correcto y rechaza el incorrecto [ref: rango] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio datos_reproducidos — aprueba el caso correcto y rechaza el incorrecto [ref: contador] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio sensores_mensajes — aprueba el caso correcto y rechaza el incorrecto [ref: todos los canales] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio bci_estado — aprueba el caso correcto y rechaza el incorrecto [ref: clasificador β/(α+θ)] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio bci_sonificado — aprueba el caso correcto y rechaza el incorrecto [ref: parámetros distintos] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio daw_mensajes — aprueba el caso correcto y rechaza el incorrecto [ref: osc_a_midi.py] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio partitura_minimos — aprueba el caso correcto y rechaza el incorrecto [ref: curvas ≥ 2 puntos, cursores en curva existente] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio escena_minimos — aprueba el caso correcto y rechaza el incorrecto [ref: contador de choques] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio juego_eventos — aprueba el caso correcto y rechaza el incorrecto [ref: eventos emitidos] (la nota depende de este cálculo)",
+   "ok": true
+  },
+  {
+   "archivo": "pruebas/verificacion.test.ts",
+   "titulo": "verificadores: un caso que aprueba y uno que no por criterio › criterio nodos_minimos — aprueba el caso correcto y rechaza el incorrecto [ref: puerto numérico] (la nota depende de este cálculo)",
+   "ok": true
+  }
+ ]
+}
